@@ -62,7 +62,7 @@ const projectsData = [
       "40 pruebas con JUnit 5, Mockito y Testcontainers, incluida una que lanza 10 transferencias en paralelo; Docker y CI en GitHub Actions."
     ],
     stack: ["Java 21", "Spring Boot", "Spring Security", "PostgreSQL", "Flyway", "JWT", "JUnit 5", "Testcontainers", "Docker", "GitHub Actions"],
-    demoUrl: null,
+    demoUrl: "https://mollet-api.onrender.com/swagger-ui/index.html",
     githubUrl: "https://github.com/jhamile4/mollet",
     architecture: `
   [Cliente / Swagger] ── HTTPS + Bearer JWT ──►  [Spring Security]
