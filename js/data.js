@@ -44,6 +44,41 @@ const projectsData = [
     `
   },
   {
+    id: "mollet",
+    title: "Mollet — API de Billetera Digital",
+    categories: ["backend"],
+    categoryLabel: "Backend Java + Spring Boot · Proyecto personal",
+    thumb: "assets/images/mollet.jpg",
+    description: "API REST de una billetera digital en soles: registro, recargas, transferencias seguras entre cuentas, historial paginado y panel de administración.",
+    fullDescription: "Mover dinero parece un simple saldo menos monto, pero en producción aparecen problemas reales: dos transferencias al mismo tiempo, reintentos que cobran dos veces o bloqueos entre transferencias cruzadas. Mollet resuelve cada uno con transacciones, bloqueos en la base de datos e idempotencia, y lo comprueba con pruebas contra PostgreSQL real.",
+    role: "Proyecto personal: diseño de la API, modelo de datos, reglas de negocio, seguridad, pruebas, Docker y CI.",
+    highlights: [
+      "Java 21 y Spring Boot 3.5 con PostgreSQL y migraciones Flyway, organizado por funcionalidad (auth, account, movement, user).",
+      "Bloqueo pesimista (SELECT … FOR UPDATE) dentro de una transacción para que dos transferencias simultáneas no dejen el saldo negativo.",
+      "Header Idempotency-Key: si la app reintenta por un corte de red, se devuelve la transferencia original y no se cobra dos veces.",
+      "Prevención de deadlocks bloqueando las cuentas siempre en el mismo orden, y límite diario de envío calculado con la hora de Lima.",
+      "Montos con BigDecimal y NUMERIC(19,2), y un CHECK (balance >= 0) en la base de datos como segunda barrera.",
+      "Spring Security con JWT y roles USER y ADMIN; errores en formato ProblemDetail y documentación con Swagger.",
+      "40 pruebas con JUnit 5, Mockito y Testcontainers, incluida una que lanza 10 transferencias en paralelo; Docker y CI en GitHub Actions."
+    ],
+    stack: ["Java 21", "Spring Boot", "Spring Security", "PostgreSQL", "Flyway", "JWT", "JUnit 5", "Testcontainers", "Docker", "GitHub Actions"],
+    demoUrl: null,
+    githubUrl: "https://github.com/jhamile4/mollet",
+    architecture: `
+  [Cliente / Swagger] ── HTTPS + Bearer JWT ──►  [Spring Security]
+                                                   │  valida token y rol
+                                                   ▼
+                                          [Controller] valida el DTO
+                                                   │
+                                                   ▼
+                                          [Service] @Transactional
+                                                   │  reglas, bloqueo,
+                                                   │  idempotencia
+                                                   ▼
+                                  [Spring Data JPA] ──► [PostgreSQL + Flyway]
+    `
+  },
+  {
     id: "control-asistencia",
     title: "Control de Asistencia — Laravel + Vue",
     categories: ["backend", "fullstack"],
@@ -94,10 +129,11 @@ const projectsData = [
       "Base de datos PostgreSQL en Supabase con migraciones versionadas y almacenamiento de imágenes.",
       "Pagos con Stripe, control de stock al vender y seguimiento de pedidos por estado.",
       "Autenticación con JWT y bcrypt, recuperación de contraseña por correo y un negocio por cuenta.",
-      "Marketing con IA (Groq / OpenAI): genera textos e imágenes y publica o programa en Facebook e Instagram."
+      "Marketing con IA (Groq / OpenAI): genera textos e imágenes y publica o programa en Facebook e Instagram.",
+      "En producción: los frontends en Vercel y la API en AWS EC2 (Ubuntu, Nginx, PM2 y HTTPS con Let's Encrypt)."
     ],
-    stack: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Supabase", "Stripe", "JWT"],
-    demoUrl: null,
+    stack: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Supabase", "Stripe", "JWT", "AWS EC2"],
+    demoUrl: "https://crecio.vercel.app/",
     githubUrl: null,
     privateNote: "Repositorio privado de Tecsup. Código disponible a solicitud.",
     architecture: `
@@ -112,6 +148,38 @@ const projectsData = [
   [Supabase      [Stripe]    [Groq / OpenAI]   [Meta: Facebook
    PostgreSQL                 IA de marketing     e Instagram]
    + Storage]
+    `
+  },
+  {
+    id: "portafolio-3d",
+    title: "Landing Creativa 3D — GSAP y Three.js",
+    categories: ["frontend"],
+    categoryLabel: "Frontend creativo · Proyecto personal",
+    thumb: "assets/images/portafolio-3d.jpg",
+    description: "Landing personal con un modelo 3D propio, scroll con parallax, animaciones ligadas al scroll y micro-interacciones, sin perder rendimiento.",
+    fullDescription: "Demo de frontend creativo. La idea sale de cómo trabajo: construyo por capas (datos, dominio, API e interfaz). El modelo 3D son cuatro placas apiladas que se separan con el scroll y se ilumina la capa de la que habla el texto.",
+    role: "Proyecto personal: diseño, modelo 3D, animaciones, optimización y despliegue.",
+    highlights: [
+      "Modelo 3D propio en formato .glb, generado por script con Three.js y cargado con GLTFLoader.",
+      "La escena 3D se dibuja en un Web Worker (OffscreenCanvas), así el scroll y los clics no se traban.",
+      "Animaciones con GSAP y ScrollTrigger, scroll suave con Lenis, cursor personalizado y botones magnéticos.",
+      "Respeta la opción del sistema de reducir movimiento e imágenes optimizadas a WebP.",
+      "Desplegada en Vercel, con 100 en Lighthouse en escritorio."
+    ],
+    stack: ["JavaScript", "Three.js", "GSAP", "ScrollTrigger", "Lenis", "Vite", "HTML5", "CSS3"],
+    demoUrl: "https://portafolio-3d-navy.vercel.app/",
+    githubUrl: "https://github.com/jhamile4/portafolio-3d",
+    architecture: `
+  [main.js] ── si el usuario pide reducir movimiento, no anima
+      │
+      ├──► [sections/]  hero · capas · about · work · experience
+      ├──► [effects/]   scroll suave · cursor · magnéticos · tilt
+      │
+      └──► [three/load-stage] ── postMessage ──► [Web Worker]
+                                                  │  OffscreenCanvas
+                                                  ▼
+                                          [Three.js] modelo .glb,
+                                          luces y partículas
     `
   },
   {
