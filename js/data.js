@@ -146,37 +146,7 @@ const projectsData = [
     `
   },
   {
-    id: "serpecsa",
-    title: "SERPECSA — Sitio web corporativo",
-    categories: ["frontend"],
-    categoryLabel: "Frontend React · Prueba técnica",
-    thumb: "assets/images/serpecsa.jpg",
-    description: "Sitio web para una empresa de saneamiento ambiental: carrusel de servicios, secciones de la empresa, contacto y un chat de atención que deriva a WhatsApp.",
-    fullDescription: "Sitio corporativo desarrollado como prueba técnica en un proceso de selección de prácticas. Presenta los servicios de la empresa (desinsectación, fumigación, desratización, limpieza de tanques y control aviar) con un diseño responsive y llamadas a la acción para solicitar una evaluación.",
-    role: "Prueba técnica individual: maquetación, componentes en React y despliegue.",
-    highlights: [
-      "Aplicación en React 19 con Vite, organizada en componentes.",
-      "Carrusel en la portada, secciones de la empresa y de servicios, y formulario de contacto.",
-      "Chat de atención y botón flotante que abren WhatsApp con un mensaje inicial.",
-      "Diseño responsive con CSS propio y despliegue continuo en Vercel."
-    ],
-    stack: ["React", "Vite", "JavaScript", "CSS3", "Vercel"],
-    demoUrl: "https://project-seleccion-practica.vercel.app/",
-    githubUrl: "https://github.com/jhamile4/projectSeleccionPractica",
-    live: true,
-    architecture: `
-  [Vite + React 19]
-        │
-        ├──► Header / Navbar
-        ├──► Hero (carrusel de servicios)
-        ├──► Nosotros · Servicios · Contacto
-        └──► Chat de atención ──► WhatsApp
-        │
-        ▼
-  [Vercel] despliegue continuo desde GitHub
-    `
-  },
-  {id: "prestafacil",
+    id: "prestafacil",
     title: "PrestaFácil — Sistema de Gestión de Préstamos",
     categories: ["backend", "fullstack"],
     categoryLabel: "Full Stack .NET + React · Proyecto personal",
