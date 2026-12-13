@@ -24,14 +24,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // Botones de enlaces: solo se muestran los que existen
   function linkButtons(project) {
     const buttons = [];
-    if (project.githubUrl) {
-      buttons.push(`<a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-editorial btn-outline">Código ↗</a>`);
-    }
     if (project.demoUrl) {
-      buttons.push(`<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn-editorial btn-outline">Demo ↗</a>`);
+      buttons.push(`<a href="${project.demoUrl}" target="_blank" rel="noopener noreferrer" class="project-link project-link-live">${project.demoLabel || 'Ver sitio'} ↗</a>`);
+    }
+    if (project.githubUrl) {
+      buttons.push(`<a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="project-link">Código ↗</a>`);
     }
     return buttons.join('');
   }
+
+  const liveCount = document.getElementById('liveCount');
+  if (liveCount) liveCount.textContent = projectsData.filter(p => p.live).length;
 
   // Render Projects
   function renderProjects(filter = 'all') {
@@ -41,26 +44,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const filteredProjects = filter === 'all'
       ? projectsData
-      : projectsData.filter(p => p.categories.includes(filter));
+      : filter === 'live'
+        ? projectsData.filter(p => p.live)
+        : projectsData.filter(p => p.categories.includes(filter));
 
-    filteredProjects.forEach(project => {
-      const card = document.createElement('div');
-      card.className = 'project-card';
+    filteredProjects.forEach((project, index) => {
+      const card = document.createElement('article');
+      card.className = 'project-row' + (project.live ? ' is-live' : '');
+      const status = project.live
+        ? '<span class="project-status status-live"><span class="live-dot"></span>En vivo</span>'
+        : '<span class="project-status">Código</span>';
       card.innerHTML = `
-        <div class="project-thumb">
+        <button class="project-media open-details-btn" data-id="${project.id}" aria-label="Ver detalle de ${project.title}">
           <img src="${project.thumb}" alt="Captura de ${project.title}" loading="lazy">
-          <span class="project-category-badge">${project.categoryLabel}</span>
-        </div>
-        <div class="project-info">
+        </button>
+        <div class="project-body">
+          <div class="project-meta">
+            <span class="project-number">${String(index + 1).padStart(2, '0')}</span>
+            ${status}
+            <span class="project-kind">${project.categoryLabel}</span>
+          </div>
           <h3 class="project-title">${project.title}</h3>
           <p class="project-desc">${project.description}</p>
-          <div class="tech-tags">
-            ${project.stack.map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
-          </div>
+          <p class="project-stack">${project.stack.join(' · ')}</p>
           <div class="project-actions">
-            <button class="btn-editorial btn-primary open-details-btn" data-id="${project.id}">
-              Ver detalle
-            </button>
+            <button class="project-link project-link-primary open-details-btn" data-id="${project.id}">Ver detalle</button>
             ${linkButtons(project)}
           </div>
           ${project.privateNote ? `<p class="project-private-note">🔒 ${project.privateNote}</p>` : ''}
@@ -70,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Attach click handlers to open modal
-    document.querySelectorAll('.open-details-btn').forEach(btn => {
+    projectsGrid.querySelectorAll('.open-details-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const projectId = e.currentTarget.getAttribute('data-id');
         openProjectModal(projectId);
@@ -119,6 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modalArchitecture.textContent = project.architecture;
 
     showLink(modalDemoBtn, project.demoUrl);
+    modalDemoBtn.textContent = `${project.demoLabel || 'Ver sitio'} ↗`;
     showLink(modalGithubBtn, project.githubUrl);
     modalPrivateNote.textContent = project.privateNote ? `🔒 ${project.privateNote}` : '';
     modalPrivateNote.style.display = project.privateNote ? '' : 'none';
