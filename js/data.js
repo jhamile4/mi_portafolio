@@ -133,7 +133,7 @@ const projectsData = [
       "En producción: los frontends en Vercel y la API en AWS EC2 (Ubuntu, Nginx, PM2 y HTTPS con Let's Encrypt)."
     ],
     stack: ["React", "Vite", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "Supabase", "Stripe", "JWT", "AWS EC2"],
-    demoUrl: "https://crecio.vercel.app/",
+    demoUrl: "https://crecioperu.com/",
     githubUrl: null,
     privateNote: "Repositorio privado de Tecsup. Código disponible a solicitud.",
     architecture: `
