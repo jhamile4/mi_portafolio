@@ -21,9 +21,10 @@ const projectsData = [
       "Prevención de deadlocks bloqueando las cuentas siempre en el mismo orden, y límite diario de envío calculado con la hora de Lima.",
       "Montos con BigDecimal y NUMERIC(19,2), y un CHECK (balance >= 0) en la base de datos como segunda barrera.",
       "Spring Security con JWT y roles USER y ADMIN; errores en formato ProblemDetail y documentación con Swagger.",
-      "40 pruebas con JUnit 5, Mockito y Testcontainers, incluida una que lanza 10 transferencias en paralelo; Docker y CI en GitHub Actions."
+      "38 pruebas con JUnit 5, Mockito y Testcontainers, incluida una que lanza 10 transferencias en paralelo; Docker y CI en GitHub Actions.",
+      "Pruebas de API con Postman y Newman (29 peticiones y 62 validaciones) en el CI, y prueba de estrés con k6: 50 usuarios, 17 485 transferencias, 0 % de errores y el dinero se conserva."
     ],
-    stack: ["Java 21", "Spring Boot", "Spring Security", "PostgreSQL", "Flyway", "JWT", "JUnit 5", "Testcontainers", "Docker", "GitHub Actions"],
+    stack: ["Java 21", "Spring Boot", "Spring Security", "PostgreSQL", "Flyway", "JWT", "JUnit 5", "Testcontainers", "Postman", "Newman", "k6", "Docker", "GitHub Actions"],
     demoLabel: "Swagger en vivo",
     demoUrl: "https://mollet-api.onrender.com/swagger-ui/index.html",
     live: true,
