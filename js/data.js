@@ -7,13 +7,13 @@
 
 const projectsData = [
   {id: "mollet",
-    title: "Mollet — API de Billetera Digital",
-    categories: ["backend"],
-    categoryLabel: "Backend Java + Spring Boot · Proyecto personal",
-    thumb: "assets/images/mollet.jpg",
-    description: "API REST de una billetera digital en soles: registro, recargas, transferencias seguras entre cuentas, historial paginado y panel de administración.",
+    title: "Mollet — Billetera Digital",
+    categories: ["backend", "fullstack"],
+    categoryLabel: "Full Stack · Java + Spring Boot y React · Proyecto personal",
+    thumb: "assets/images/mollet.jpg?v=2",
+    description: "Billetera digital en soles: API REST en Spring Boot y app web en React para registrarse, recargar, transferir entre cuentas, ver el historial y administrar cuentas.",
     fullDescription: "Mover dinero parece un simple saldo menos monto, pero en producción aparecen problemas reales: dos transferencias al mismo tiempo, reintentos que cobran dos veces o bloqueos entre transferencias cruzadas. Mollet resuelve cada uno con transacciones, bloqueos en la base de datos e idempotencia, y lo comprueba con pruebas contra PostgreSQL real.",
-    role: "Proyecto personal: diseño de la API, modelo de datos, reglas de negocio, seguridad, pruebas, Docker y CI.",
+    role: "Proyecto personal: diseño de la API, modelo de datos, reglas de negocio, seguridad, pruebas, Docker y CI; diseño de la interfaz en Figma y frontend en React.",
     highlights: [
       "Java 21 y Spring Boot 3.5 con PostgreSQL y migraciones Flyway, organizado por funcionalidad (auth, account, movement, user).",
       "Bloqueo pesimista (SELECT … FOR UPDATE) dentro de una transacción para que dos transferencias simultáneas no dejen el saldo negativo.",
@@ -23,11 +23,12 @@ const projectsData = [
       "Spring Security con JWT y roles USER y ADMIN; errores en formato ProblemDetail y documentación con Swagger.",
       "38 pruebas con JUnit 5, Mockito y Testcontainers, incluida una que lanza 10 transferencias en paralelo; Docker y CI en GitHub Actions.",
       "Pruebas de API con Postman y Newman (29 peticiones y 62 validaciones) en el CI, y prueba de estrés con k6: 50 usuarios, 17 485 transferencias, 0 % de errores y el dinero se conserva.",
-      "Plan de pruebas y 30 casos de prueba documentados en Jira (precondiciones, pasos y resultado esperado), organizados en un sprint de Scrum."
+      "Plan de pruebas y 30 casos de prueba documentados en Jira (precondiciones, pasos y resultado esperado), organizados en un sprint de Scrum.",
+      "App web en React, TypeScript y Tailwind CSS diseñada en Figma: panel con saldo y límite diario, recargas, transferencias con confirmación y comprobante, historial paginado y panel de administrador; responsive y desplegada en Vercel (código: github.com/jhamile4/mollet-web)."
     ],
-    stack: ["Java 21", "Spring Boot", "Spring Security", "PostgreSQL", "Flyway", "JWT", "JUnit 5", "Testcontainers", "Postman", "Newman", "k6", "Jira", "Docker", "GitHub Actions"],
-    demoLabel: "Swagger en vivo",
-    demoUrl: "https://mollet-api.onrender.com/swagger-ui/index.html",
+    stack: ["Java 21", "Spring Boot", "Spring Security", "PostgreSQL", "Flyway", "JWT", "JUnit 5", "Testcontainers", "Postman", "Newman", "k6", "Jira", "Docker", "GitHub Actions", "React", "TypeScript", "Tailwind CSS", "Figma"],
+    demoLabel: "App en vivo",
+    demoUrl: "https://molletweb.vercel.app",
     live: true,
     githubUrl: "https://github.com/jhamile4/mollet",
     architecture: `
